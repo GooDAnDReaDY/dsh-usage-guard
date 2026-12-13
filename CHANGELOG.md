@@ -2,6 +2,26 @@
 
 Notable changes to `@goodandready/dsh-usage-guard`.
 
+## 0.1.22
+
+### Fixed
+- DSH 0.3.0-rc.1 compatibility: the guard patched `sessionProjections.registrations`, a field that no longer exists in 0.3. The registry now exposes `register(definition)`, so the patch wraps `definition.apply` before registration (`detectRegistryShape` → `register`) and keeps the `registrations` map hook for 0.2.x; an unknown registry shape logs a warning instead of disabling protection silently (#65).
+- The updater resolved the profile from `~/.dsh` only; it now honours `DSH_HOME` first, so installations into a non-default home no longer target a different profile (#66).
+
+### Changed
+- Telemetry separates `fixedFields` (repaired fields) from `clampedTokens` (tokens shaved by `maxStepTokens`) and adds `recoveredTokens`; the old `fixedTokens` mixed both units. The settings card shows two distinct counters (#67).
+
+### Docs
+- `docs/design/DESIGN.md` records the 0.3.x registry contract, the telemetry counters, the profile resolution and the single-module client exemption with its 1100-line guard (`test/client-size.test.mjs`) (#68).
+
+## 0.1.21
+
+### Fixed
+- Server modules no longer call `console.*`: the `ctx.logger` fallback in `lib/index.js` now writes to `process.stderr`, so a bare Cordis context still produces diagnostics while the canonical logger path stays primary (#63).
+
+### Tests
+- Added `test/logger-usage.test.mjs`, failing when any server module under `lib/` (client bundle excluded) uses `console.*` (#63).
+
 ## 0.1.20
 
 ### Added
