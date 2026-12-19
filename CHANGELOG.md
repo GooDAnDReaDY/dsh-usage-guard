@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.23 (2026-12-19)
+
+- DSH 0.3 Desktop (#70): one-click updater honors admitted owner Peer from DSH 0.3 WebServer; legacy checks remain.
+- Compatibility (#72): added engines.dsh with 0.3 arm.
+- Hygiene (#71): replaced two void-catch blocks in client.js with debug logging.
+
 
 Notable changes to `@goodandready/dsh-usage-guard`.
 
