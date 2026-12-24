@@ -1,3 +1,9 @@
+## 0.1.24 (2026-12-24)
+
+### Added
+- Vendored internal dsh-plugin-kit 0.2.0 into lib/kit/ (no runtime package dependency).
+- Standard files and scripts/dsh-plugin-check.mjs; npm run check:self.
+
 # Changelog
 ## 0.1.23 (2026-12-19)
 

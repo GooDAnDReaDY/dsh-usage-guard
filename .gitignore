@@ -7,3 +7,4 @@ credentials.yaml
 .worktrees/
 *.tgz
 docs/plans/
+openwiki/
